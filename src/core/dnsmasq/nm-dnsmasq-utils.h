@@ -13,4 +13,6 @@ gboolean nm_dnsmasq_utils_get_range(const NMPlatformIP4Address *addr,
                                     char                       *out_last,
                                     char                      **out_error_desc);
 
+pid_t nm_dnsmasq_utils_parse_pid(const char *contents);
+
 #endif /* __NETWORKMANAGER_DNSMASQ_UTILS_H__ */

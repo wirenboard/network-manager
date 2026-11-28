@@ -101,3 +101,15 @@ nm_dnsmasq_utils_get_range(const NMPlatformIP4Address *addr,
 
     return TRUE;
 }
+
+/**
+ * nm_dnsmasq_utils_parse_pid:
+ * @contents: the contents of a dnsmasq pidfile
+ *
+ * Returns: the PID in @contents, or 0 if it does not contain a valid PID.
+ */
+pid_t
+nm_dnsmasq_utils_parse_pid(const char *contents)
+{
+    return _nm_utils_ascii_str_to_int64(contents, 10, 1, G_MAXINT, 0);
+}

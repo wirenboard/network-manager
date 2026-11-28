@@ -161,6 +161,23 @@ test_address_ranges(void)
 
 /*****************************************************************************/
 
+static void
+test_parse_pid(void)
+{
+    g_assert_cmpint(nm_dnsmasq_utils_parse_pid("2521\n"), ==, 2521);
+    g_assert_cmpint(nm_dnsmasq_utils_parse_pid("2521"), ==, 2521);
+    g_assert_cmpint(nm_dnsmasq_utils_parse_pid(" 1 \n"), ==, 1);
+    g_assert_cmpint(nm_dnsmasq_utils_parse_pid("2147483647\n"), ==, G_MAXINT);
+
+    g_assert_cmpint(nm_dnsmasq_utils_parse_pid(""), ==, 0);
+    g_assert_cmpint(nm_dnsmasq_utils_parse_pid("0\n"), ==, 0);
+    g_assert_cmpint(nm_dnsmasq_utils_parse_pid("-1\n"), ==, 0);
+    g_assert_cmpint(nm_dnsmasq_utils_parse_pid("2147483648\n"), ==, 0);
+    g_assert_cmpint(nm_dnsmasq_utils_parse_pid("12ab\n"), ==, 0);
+}
+
+/*****************************************************************************/
+
 NMTST_DEFINE();
 
 int
@@ -169,6 +186,7 @@ main(int argc, char **argv)
     nmtst_init_assert_logging(&argc, &argv, "INFO", "DEFAULT");
 
     g_test_add_func("/dnsmasq/address-ranges", test_address_ranges);
+    g_test_add_func("/dnsmasq/parse-pid", test_parse_pid);
 
     return g_test_run();
 }
