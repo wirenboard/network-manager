@@ -246,7 +246,7 @@ kill_existing_by_pidfile(const char *pidfile)
     if (!pidfile || !g_file_get_contents(pidfile, &contents, NULL, NULL))
         return;
 
-    pid = _nm_utils_ascii_str_to_int64(contents, 10, 1, G_MAXUINT64, 0);
+    pid = nm_dnsmasq_utils_parse_pid(contents);
     if (pid == 0)
         goto out;
 
