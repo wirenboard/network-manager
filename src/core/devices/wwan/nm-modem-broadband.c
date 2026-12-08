@@ -485,8 +485,19 @@ find_gsm_apn_cb(const char   *apn,
                 gpointer      user_data)
 {
     NMModemBroadband        *self = user_data;
-    NMModemBroadbandPrivate *priv = NM_MODEM_BROADBAND_GET_PRIVATE(self);
-    ConnectContext          *ctx  = priv->ctx;
+    NMModemBroadbandPrivate *priv;
+    ConnectContext          *ctx;
+
+    /* The lookup is cancelled by connect_context_clear(): when the activation
+     * is aborted (e.g. the modem disappeared from the bus), on a new connect
+     * attempt and on dispose. The connect context is gone by then and the
+     * lookup holds no reference on @self, so don't touch either of them. */
+    if (g_error_matches(error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+        return;
+
+    priv = NM_MODEM_BROADBAND_GET_PRIVATE(self);
+    ctx  = priv->ctx;
+    g_return_if_fail(ctx);
 
     if (error) {
         _LOGW("failed to connect '%s': APN not found: %s",
