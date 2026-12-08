@@ -1,10 +1,16 @@
+network-manager (1.52.1-1-wb101) stable; urgency=medium
+
+  * Fix crash when a GSM modem disappears during connection with automatic APN
+
+ -- Nikolay Korotkiy <nikolay.korotkiy@wirenboard.com>  Tue, 08 Dec 2026 13:20:19 +0400
+
 network-manager (1.52.1-1-wb100) stable; urgency=medium
 
   * gsm.sim-slot support
   * Disable WPS for open Wi-Fi access points
   * Increase timeout for nft command call
 
- -- Petr Krasnoshchekov <petr.krasnoshchekov@wirenboard.ru>  Thu, 23 Jul 2026 12:36:58 +0500
+ -- Petr Krasnoshchekov <petr.krasnoshchekov@wirenboard.com>  Thu, 23 Jul 2026 12:36:58 +0500
 
 network-manager (1.52.1-1) unstable; urgency=medium
 
