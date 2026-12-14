@@ -1,3 +1,9 @@
+network-manager (1.52.1-1-wb102) stable; urgency=medium
+
+  * dnsmasq: fix parsing the PID from the pidfile of a stale instance
+
+ -- Nikolay Korotkiy <nikolay.korotkiy@wirenboard.com>  Mon, 14 Dec 2026 20:20:19 +0400
+
 network-manager (1.52.1-1-wb101) stable; urgency=medium
 
   * Fix crash when a GSM modem disappears during connection with automatic APN
